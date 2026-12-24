@@ -3,177 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05070c">
+  <meta name="theme-color" content="#020817">
   <meta name="description" content="王楷辳的個人介紹頁。">
   <title>王楷辳｜個人介紹</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #05070c;
-      --surface: rgba(13, 19, 31, .92);
-      --surface-soft: rgba(16, 27, 45, .72);
-      --text: #f4f8ff;
-      --muted: #9baac0;
-      --blue: #28aaff;
-      --blue-bright: #65c5ff;
-      --line: rgba(72, 166, 255, .25);
+      --night: #020817;
+      --deep-blue: #031d48;
+      --electric: #168cff;
+      --ice: #bceaff;
+      --white: #f5fbff;
+      --ink: #10243b;
+      --muted: #60758b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      padding: 54px 18px;
       display: grid;
       place-items: center;
-      padding: 34px 18px;
       overflow-x: hidden;
       font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(40, 170, 255, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(40, 170, 255, .055) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% 0%, rgba(0, 126, 255, .2), transparent 55%);
-      background-size: 38px 38px, 38px 38px, auto;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(0, 116, 255, .32), transparent 28%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 70, 190, .34), transparent 48%),
+        linear-gradient(135deg, #01040b 0%, #04142f 48%, #020713 100%);
+      position: relative;
+      isolation: isolate;
+    }
+    /* 藍色數位光廊 */
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 78px, rgba(37, 145, 255, .10) 79px 80px, transparent 81px 160px),
+        repeating-linear-gradient(0deg, transparent 0 78px, rgba(37, 145, 255, .08) 79px 80px, transparent 81px 160px),
+        radial-gradient(ellipse at center, transparent 0 23%, rgba(0, 123, 255, .12) 24%, transparent 25% 34%, rgba(0, 123, 255, .1) 35%, transparent 36% 46%, rgba(0, 123, 255, .08) 47%, transparent 48%);
+      transform: perspective(700px) rotateX(54deg) scale(1.35);
+      transform-origin: center 70%;
+      opacity: .8;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent, rgba(28, 145, 255, .12), transparent),
+        radial-gradient(ellipse at 50% 0%, rgba(45, 163, 255, .2), transparent 55%);
+      mix-blend-mode: screen;
     }
     main {
       position: relative;
-      width: min(100%, 720px);
-      padding: clamp(28px, 6vw, 54px);
+      width: min(100%, 760px);
+      padding: clamp(28px, 6vw, 58px);
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(14, 22, 36, .97), rgba(5, 9, 17, .97));
-      box-shadow: 0 0 0 1px rgba(40, 170, 255, .06), 0 24px 90px rgba(0, 0, 0, .65), 0 0 48px rgba(0, 132, 255, .1);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 30px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .97), rgba(222, 240, 255, .94));
+      box-shadow:
+        0 0 0 1px rgba(95, 190, 255, .35),
+        0 0 34px rgba(22, 140, 255, .42),
+        0 28px 100px rgba(0, 0, 0, .62),
+        inset 0 1px 0 #fff;
     }
-    main::before {
+    main::before, main::after {
       content: "";
       position: absolute;
+      pointer-events: none;
+      border: 1px solid rgba(22, 140, 255, .22);
+      border-radius: 24px;
+    }
+    main::before { inset: 9px; }
+    main::after {
       top: 0;
-      left: 9%;
-      right: 9%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--blue), transparent);
-      box-shadow: 0 0 18px var(--blue);
+      left: 18%;
+      right: 18%;
+      height: 3px;
+      border: 0;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, transparent, #168cff, #d8f5ff, #168cff, transparent);
+      box-shadow: 0 0 22px #168cff;
     }
     .topbar {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 38px;
-      color: var(--muted);
-      font-size: .72rem;
-      letter-spacing: .18em;
+      margin-bottom: 36px;
+      color: #58728d;
+      font-size: .7rem;
+      letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .system-mark { color: var(--blue-bright); }
+    .system-mark { color: #0877d8; font-weight: 800; }
     .status { display: inline-flex; align-items: center; gap: 8px; }
     .status::before {
       content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--blue-bright);
-      box-shadow: 0 0 12px var(--blue);
+      background: #168cff;
+      box-shadow: 0 0 12px #168cff;
     }
-    .hero { text-align: center; }
+    .hero { position: relative; z-index: 1; text-align: center; }
+    .portrait-frame {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      margin: 0 auto 25px;
+      padding: 7px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #063e91, #68caff, #fff, #168cff, #063e91);
+      box-shadow: 0 0 0 7px rgba(22, 140, 255, .08), 0 0 35px rgba(22, 140, 255, .35);
+    }
     .profile-photo {
       display: block;
-      width: 152px;
-      height: 152px;
-      margin: 0 auto 25px;
-      padding: 5px;
-      border: 1px solid var(--blue);
+      width: 100%;
+      height: 100%;
+      border: 4px solid #f5fbff;
       border-radius: 50%;
       object-fit: cover;
       object-position: center;
-      background: #07111f;
-      box-shadow: 0 0 0 6px rgba(40, 170, 255, .07), 0 0 32px rgba(40, 170, 255, .28);
+      background: #dceeff;
     }
     .eyebrow {
-      margin: 0 0 12px;
-      color: var(--blue-bright);
+      margin: 0 0 10px;
+      color: #0877d8;
       font-size: .76rem;
-      letter-spacing: .3em;
+      font-weight: 800;
+      letter-spacing: .32em;
       text-transform: uppercase;
     }
     h1 {
       margin: 0;
+      color: #071a32;
       font-size: clamp(2.5rem, 8vw, 4.2rem);
-      font-weight: 750;
-      letter-spacing: .12em;
-      text-shadow: 0 0 24px rgba(40, 170, 255, .2);
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-shadow: 0 3px 0 rgba(255, 255, 255, .9);
     }
     .subtitle {
-      margin: 14px 0 38px;
-      color: var(--muted);
+      margin: 13px 0 38px;
+      color: #5b7188;
       line-height: 1.8;
     }
     .section-heading {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 12px;
       margin: 0 0 14px;
-      color: var(--blue-bright);
+      color: #0877d8;
       font-size: .78rem;
-      letter-spacing: .22em;
+      font-weight: 800;
+      letter-spacing: .24em;
       text-transform: uppercase;
     }
     .section-heading::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, var(--line), transparent);
+      background: linear-gradient(90deg, rgba(22, 140, 255, .55), transparent);
     }
-    .details {
-      display: grid;
-      gap: 10px;
-    }
+    .details { position: relative; z-index: 1; display: grid; gap: 10px; }
     .item {
       display: grid;
       grid-template-columns: 118px 1fr;
       gap: 18px;
       padding: 17px 18px;
-      border: 1px solid rgba(72, 166, 255, .14);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      border: 1px solid rgba(40, 127, 202, .18);
+      border-left: 3px solid #168cff;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 5px 18px rgba(18, 77, 130, .06), inset 0 1px 0 rgba(255, 255, 255, .9);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
     .item:hover {
-      border-color: rgba(72, 183, 255, .55);
-      background: rgba(19, 38, 61, .88);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      background: #fff;
+      box-shadow: 0 9px 26px rgba(22, 140, 255, .15);
     }
-    .label {
-      color: var(--blue-bright);
-      font-size: .9rem;
-      letter-spacing: .06em;
-    }
-    .value { color: var(--text); line-height: 1.75; overflow-wrap: anywhere; }
+    .label { color: #0877d8; font-size: .9rem; font-weight: 750; letter-spacing: .06em; }
+    .value { color: #18324c; line-height: 1.75; overflow-wrap: anywhere; }
     a {
-      color: var(--blue-bright);
+      color: #006fce;
+      font-weight: 700;
       text-decoration: none;
-      border-bottom: 1px solid rgba(101, 197, 255, .35);
+      border-bottom: 1px solid rgba(0, 111, 206, .35);
     }
-    a:hover { color: #fff; border-bottom-color: #fff; }
+    a:hover { color: #003d83; border-bottom-color: #003d83; }
     footer {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(72, 166, 255, .16);
-      color: #74849b;
-      font-size: .72rem;
+      margin-top: 32px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(40, 127, 202, .2);
+      color: #71869b;
+      font-size: .68rem;
       letter-spacing: .12em;
     }
     @media (max-width: 480px) {
-      body { padding: 18px 12px; }
-      main { padding: 27px 20px; border-radius: 18px; }
-      .topbar { margin-bottom: 30px; font-size: .64rem; }
-      .profile-photo { width: 132px; height: 132px; }
+      body { padding: 24px 12px; }
+      main { padding: 30px 20px; border-radius: 22px; }
+      main::before { inset: 6px; border-radius: 17px; }
+      .topbar { margin-bottom: 30px; font-size: .62rem; }
+      .portrait-frame { width: 148px; height: 148px; }
       .item { grid-template-columns: 1fr; gap: 6px; padding: 15px; }
-      footer { flex-direction: column; align-items: center; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       .item { transition: none; }
@@ -184,12 +236,14 @@
 <body>
   <main>
     <div class="topbar">
-      <span class="system-mark">WK / PROFILE</span>
+      <span class="system-mark">WK / DIGITAL ID</span>
       <span class="status">SYSTEM ONLINE</span>
     </div>
 
     <header class="hero">
-      <img class="profile-photo" src="profile.jpg" alt="王楷辳的個人照片">
+      <div class="portrait-frame">
+        <img class="profile-photo" src="profile.jpg" alt="王楷辳的個人照片">
+      </div>
       <p class="eyebrow">Personal Profile</p>
       <h1>王楷辳</h1>
       <p class="subtitle">嗨，歡迎來到我的個人介紹頁。</p>
@@ -223,7 +277,7 @@
 
     <footer>
       <span>© <span id="year"></span> 王楷辳</span>
-      <span>DESIGNED IN BLUE / BLACK / WHITE</span>
+      <span>FUTURE INTERFACE / 001</span>
     </footer>
   </main>
   <script>
