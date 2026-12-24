@@ -39,6 +39,17 @@
       box-shadow: 0 24px 80px rgba(0, 0, 0, .32);
       backdrop-filter: blur(14px);
     }
+    .profile-photo {
+      display: block;
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 26px;
+      border: 3px solid rgba(139, 211, 255, .8);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 0 28px rgba(139, 211, 255, .2);
+    }
     .eyebrow {
       margin: 0 0 12px;
       color: var(--accent);
@@ -83,11 +94,13 @@
     }
     @media (max-width: 480px) {
       .item { grid-template-columns: 1fr; gap: 5px; }
+      .profile-photo { width: 128px; height: 128px; }
     }
   </style>
 </head>
 <body>
   <main>
+    <img class="profile-photo" src="profile.jpg" alt="王楷辳的個人照片">
     <p class="eyebrow">Personal Profile</p>
     <h1>王楷辳</h1>
     <p class="subtitle">嗨，歡迎來到我的個人介紹頁。</p>
