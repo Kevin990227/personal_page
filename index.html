@@ -46,6 +46,8 @@
     }
     main {
       position: relative; width: min(100%,760px);
+      height: min(900px, calc(100vh - 48px));
+      display: flex; flex-direction: column;
       padding: clamp(28px,6vw,58px); overflow: hidden; color: var(--ink);
       border: 1px solid rgba(255,255,255,.9); border-radius: 30px;
       background: linear-gradient(145deg,rgba(255,255,255,.97),rgba(222,240,255,.94));
@@ -115,13 +117,25 @@
     .section-heading {
       position: relative; z-index: 1; display: flex; align-items: center; gap: 12px;
       margin: 0 0 14px; color: #0877d8; font-size: .78rem;
-      font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+      font-weight: 800; letter-spacing: .16em;
+    }
+    .about-section {
+      position: relative; z-index: 1; flex: 1 1 auto; min-height: 0;
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .section-heading::after {
       content: ""; flex: 1; height: 1px;
       background: linear-gradient(90deg,rgba(22,140,255,.55),transparent);
     }
-    .details { position: relative; z-index: 1; display: grid; gap: 10px; }
+    .details {
+      position: relative; z-index: 1; display: grid; gap: 10px;
+      min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: 2px 5px 12px 0; scrollbar-width: thin;
+      scrollbar-color: rgba(22,140,255,.55) rgba(22,140,255,.08);
+    }
+    .details::-webkit-scrollbar { width: 7px; }
+    .details::-webkit-scrollbar-track { background: rgba(22,140,255,.08); border-radius: 99px; }
+    .details::-webkit-scrollbar-thumb { background: rgba(22,140,255,.48); border-radius: 99px; }
     .item {
       display: grid; grid-template-columns: 118px 1fr; gap: 18px; padding: 17px 18px;
       border: 1px solid rgba(40,127,202,.18); border-left: 3px solid #168cff;
@@ -150,7 +164,7 @@
     }
     @media (max-width:480px) {
       body { padding: 24px 12px; }
-      main { padding: 30px 20px; border-radius: 22px; }
+      main { height: calc(100vh - 24px); min-height: 560px; padding: 30px 20px; border-radius: 22px; }
       main::before { inset: 6px; border-radius: 17px; }
       .topbar { margin-bottom: 30px; font-size: .62rem; }
       .portrait-frame { width: 148px; height: 148px; }
@@ -175,8 +189,8 @@
       <h1>王楷辳</h1>
       <p class="subtitle">哈囉~ 歡迎來到我的個人介紹頁~❤</p>
     </header>
-    <section aria-label="個人資料">
-      <h2 class="section-heading">About Me</h2>
+    <section class="about-section" aria-label="個人資料">
+      <h2 class="section-heading">1. About me</h2>
       <div class="details">
         <div class="item">
           <div class="label">名字由來</div>
